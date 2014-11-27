@@ -1,0 +1,22 @@
+An experiment.
+
+== Overview ==
+
+=== Streams ===
+
+IN  ~= <tt>stdin</tt><br />
+OUT ~= <tt>stdout</tt><br />
+ERR ~= <tt>stderr</tt>
+
+Streams are similar to stdio(3) streams.
+* Improved buffer handling.
+** On input, how many bytes are currently available in the buffer?
+** Should be able to read the buffer without removing bytes (peak).
+
+=== Parsing ===
+* Lexer sub-language
+* Parser sub-language (syntax)
+
+=== Other ===
+;ARGL
+:Argument list, à la argv in C or sys.argv in Python.  It's an object that can be iterated as a simple list, or as a list of tuples where the tuples are in (key{, value}) format.
