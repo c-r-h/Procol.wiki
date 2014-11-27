@@ -9,11 +9,11 @@ Overview
 Streams
 ~~~~~~~
 
-IN{nbsp}  == `stdin`  +
+IN  == `stdin`  +
 OUT == `stdout` +
 ERR == `stderr`
 
-Streams are similar to stdio(3) streams.
+Streams are similar to http://linux.die.net/man/3/stdio[studio(3)] streams.
 
   * Improved buffer handling.
   ** On input, how many bytes are currently available in the buffer?
