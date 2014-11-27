@@ -6,6 +6,13 @@ An experiment.
 Overview
 --------
 
+Characters
+~~~~~~~~~~
+
+Everything is UTF-8, with the ability to convert to other encodings.  A
+character, therefore, is of variable byte length.
+
+
 Streams
 ~~~~~~~
 
@@ -13,20 +20,25 @@ IN  == `stdin`  +
 OUT == `stdout` +
 ERR == `stderr`
 
-Streams are similar to http://linux.die.net/man/3/stdio[studio(3)] streams.
+Procol streams are similar to http://linux.die.net/man/3/stdio[studio(3)]
+streams.
 
   * Improved buffer handling.
   ** On input, how many bytes are currently available in the buffer?
-  ** Should be able to read the buffer without removing bytes (peak).
+  ** On output, the ability to "unwrite" several bytes (which are still in
+     the buffer).
+  ** Should be able to read the buffer without removing bytes (peek).
+  ** Should be able to specify an output 'flush' character or set of
+     characters.
 
 Parsing
--------
+~~~~~~~
 
   * Lexer sub-language
   * Parser sub-language (syntax)
 
 Other
------
+~~~~~
 
 ARGL::
   Argument list, à la argv in C or sys.argv in Python.  It's an object that
