@@ -45,6 +45,10 @@ ARGL::
   can be iterated as a simple list, or as a list of tuples where the tuples
   are in (key{, value}) format.
 
+Random Notes
+~~~~~~~~~~~~
+  * List comprehensions (!?) should have a 'where' clause.
+
 Timestamp
 ---------
 $Id$
