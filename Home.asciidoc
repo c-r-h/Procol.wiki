@@ -54,10 +54,9 @@ Random Notes
     conditions.  We should, for instance, be able to write up the formula
     for the Fibonacci sequence in a simplistic way:
 ----
-+fibo( y ) = 0 if( y < 1 ) else
+fibo( y ) = 0 if( y < 1 ) else
            : 1 if( y < 3 ) else
            : fibo( y-1 ) + fibo( y-2 )
-+
 ----
 
 Timestamp
