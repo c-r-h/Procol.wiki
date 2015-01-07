@@ -47,7 +47,18 @@ ARGL::
 
 Random Notes
 ~~~~~~~~~~~~
-  * List comprehensions (!?) should have a 'where' clause.
+`where` Clause::
+  * List comprehensions (!?) should have a `where` clause.
+  * We need a simple syntax that expands on the C-language
+    `(<bool_expr>)?<tval>:<fval>` syntax to return a value based on sets of
+    conditions.  We should, for instance, be able to write up the formula
+    for the Fibonacci sequence in a simplistic way:
+----
++fibo( y ) = 0 if( y < 1 ) else
+           : 1 if( y < 3 ) else
+           : fibo( y-1 ) + fibo( y-2 )
++
+----
 
 Timestamp
 ---------
