@@ -1,9 +1,14 @@
 ----
-    if :== "if(" boolexpr ")" block { "elf(" boolexpr ")" block } [ "else" block ] "end if"
-repeat :== "repeat" block "until(" boolean_expression ")"
- while :== "while(" boolexpr ")" block "end while"
-
+method/function
+block
 class
 module
 program
+
+    if :== "if(" expr ")" block { "elf(" expr ")" block }
+           [ "else" block ] "end if"
+repeat :== "repeat" block "until(" expr ")"
+ while :== "while(" expr ")" block "end while"
+
+return :== "return(" expr ")"
 ----
