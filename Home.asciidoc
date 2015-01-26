@@ -40,7 +40,7 @@ Parsing
 Other
 ~~~~~
 
-link:../Grammar[Grammar].
+link:Grammar[Grammar].
 
 ARGL::
   Argument list, à la argv in C or sys.argv in Python.  It's an object that
