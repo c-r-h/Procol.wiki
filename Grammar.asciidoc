@@ -1,3 +1,8 @@
+[] = Optional +
+{} = Repeated zero or more times +
+"" = Literal text +
+|  = "xor"; used to separate optional components that are mutually exclusive.
+
 ----
 method/function
 block
