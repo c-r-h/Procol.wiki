@@ -1,5 +1,6 @@
 [] = Optional +
 {} = Repeated zero or more times +
+() = Grouping +
 "" = Literal text +
 |  = "xor"; used to separate optional components that are mutually exclusive.
 
