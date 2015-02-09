@@ -75,13 +75,18 @@ Warnings and Exceptions::
 Debug blocks::
   The `level` is a one of a set of pre-defined levels, such as [info, warning, error, failure] or similar.  The class is also one of a set of names, but the names are defined in the code.  The default is None.
 ----
-debug( level[, class] )
+debug( level[, dbg_class] )
   # Local variables
   # All other in-scope variables can be read, but not modified.
   # Output is sent to a buffer for composition.
   # Debug output can be sent to a stream (log file, stderr, etc.) or syslog or combo.
 end debug
 ----
+  * `dbg_class` needs a better name (something other than `class`).
+  * The dbg_class should be an object instance.
+  * There should be a default instance created if debugging is enabled.
+  * Each instance *can* have its own compose buffer and output streams.
+  * Instances inherit the buffer/streams of the default class unless overridden.
 
 Timestamp
 ---------
