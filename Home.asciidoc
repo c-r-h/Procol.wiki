@@ -73,7 +73,7 @@ Warnings and Exceptions::
   * Any Exception can be caught and demoted to a Warning.
 
 Debug blocks::
-
+  The `level` is a one of a set of pre-defined levels, such as [info, warning, error, failure] or similar.  The class is also one of a set of names, but the names are defined in the code.  The default is None.
 ----
 debug( level[, class] )
   # Local variables
