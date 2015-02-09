@@ -88,6 +88,9 @@ end debug
   * Each instance *can* have its own compose buffer and output streams.
   * Instances inherit the buffer/streams of the default class unless overridden.
 
+Nested Functions::
+  Definitely need to support nested functions (within functions or methods).
+
 Timestamp
 ---------
 $Id$
