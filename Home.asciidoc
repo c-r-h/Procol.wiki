@@ -30,16 +30,28 @@ streams.
   ** Should be able to specify an output 'flush' character or set of
      characters.
 
+Methods and Functions
+~~~~~~~~~~~~~~~~~~~~~
+
+Consider this idea:: Object in / Object Out
+  * Objects are passed into functions,
+  * Functions return objects.
+
+My first thought was that each function would have a single input parameter, and would return a single output object.  That's probably ridiculously strict, but...
+
+  * What if IDL definitions become objects?
+  ** Each attribute maps to a parameter, which might be an 'in' and/or an 'out' parameter.
+
 Parsing
 ~~~~~~~
 
   * Lexer sub-language
   * Parser sub-language (syntax)
 
+link:Grammar[Grammar].
+
 Other
 ~~~~~
-
-link:Grammar[Grammar].
 
 ARGL::
   Argument list, à la argv in C or sys.argv in Python.  It's an object that
