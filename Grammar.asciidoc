@@ -5,16 +5,23 @@
 |  = "xor"; used to separate optional components that are mutually exclusive.
 
 ----
+enum_name
+expr
 method/function
 block
 class
 module
 program
 
-    if :== "if(" expr ")" block { "elf(" expr ")" block }
-           [ "else" block ] "end if"
-repeat :== "repeat" block "until(" expr ")"
- while :== "while(" expr ")" block "end while"
 
-return :== "return(" expr ")"
+      debug :== "debug(" debug_level ["," debug_class] ")" block "end debug"
+debug_level :== expr
+debug_class :== enum_name
+
+         if :== "if(" expr ")" block { "elf(" expr ")" block }
+                [ "else" block ] "end if"
+     repeat :== "repeat" block "until(" expr ")"
+      while :== "while(" expr ")" block "end while"
+
+     return :== "return(" expr ")"
 ----
