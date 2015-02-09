@@ -10,8 +10,7 @@ Characters
 ~~~~~~~~~~
 
 Everything is UTF-8, with the ability to convert to other encodings.  A
-character, therefore, is of variable byte length.
-
+`char` (character) is, therefore, of variable byte length.
 
 Streams
 ~~~~~~~
@@ -60,11 +59,29 @@ fibo( y ) = 0 if( y < 1 ) else
           : 1 if( y < 3 ) else
           : fibo( y-1 ) + fibo( y-2 )
 ----
+This can be done using something like the C syntax:
+----
+fibo( y ) = (y < 1) ? 0 :
+            (y < 3) ? 1 :
+            fibo( y-1 ) + fibo( y-2 )
+----
+Obviously, these examples are a poor way to implement a Fibonacci sequence since the recursion pattern is huge (a binary tree, no?).
 
 Warnings and Exceptions::
   Warnings are like Exceptions except that they are do not interrupt program flow and can be ignored if not caught.  They will queue up, within a given context, and are lost when the program exits that context (stack pop).  The queued warnings can be passed further up the stack, but this has to be done explicitly.
   * Much to think about here, particularly how far up the stack warnings propagate by default.
   * Any Exception can be caught and demoted to a Warning.
+
+Debug blocks::
+
+----
+debug( level[, class] )
+  # Local variables
+  # All other in-scope variables can be read, but not modified.
+  # Output is sent to a buffer for composition.
+  # Debug output can be sent to a stream (log file, stderr, etc.) or syslog or combo.
+end debug
+----
 
 Timestamp
 ---------
