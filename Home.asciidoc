@@ -57,6 +57,9 @@ end
 
 In the definition of this block, we might include code that tries the lock three times (with a 250ms delay) before actually failing to the `else` clause.  The `end` would handle releasing the lock.  The syntax for this should be flexible enough to allow us to define while loops, repeat-until loops, elf(), debug(), etc.  We should be able to define all of our constructs using this construct.
 
+Probems I'm trying to solve:
+  * Create an exit/cleanup sub-function within a function.  You know all those messy allocated memory chunks that need to be un-allocated if something goes wrong?
+  * Chunks of repetative code before/after something variable happens.  Examples exist in the FUSE project, where the problem is "solved" using complicated and ugly macros.
 
 Parsing
 ~~~~~~~
