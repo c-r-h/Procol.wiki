@@ -99,7 +99,7 @@ Nested Functions::
   Definitely need to support nested functions (within functions or methods).
 
 `where` Clause::
-  * List comprehensions (!?) should have a `where` clause.
+  * List comprehensions should have a `where` clause.
   * We need a simple syntax that expands on the C-language
     `(<bool_expr>)?<tval>:<fval>` syntax to return a value based on sets of
     conditions.  We should, for instance, be able to write up the formula
@@ -116,6 +116,8 @@ fibo( y ) = (y < 1) ? 0 :
             fibo( y-1 ) + fibo( y-2 )
 ----
 Obviously, these examples are a poor way to implement a Fibonacci sequence since the recursion pattern is huge (a binary tree, no?).
+
+I need to study iterators, generators, and list comprehensions in Python.
 
 Warnings and Exceptions::
   Warnings are like Exceptions except that they are do not interrupt program flow and can be ignored if not caught.  They will queue up, within a given context, and are lost when the program exits that context (stack pop).  The queued warnings can be passed further up the stack, but this has to be done explicitly.
