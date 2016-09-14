@@ -33,6 +33,8 @@ streams.
 Methods and Functions
 ~~~~~~~~~~~~~~~~~~~~~
 
+Object Promotion::   It should be easy to "promote" an object to a descendant type without having to copy all of the attributes.  An optional method (with a standard name?) could be employed to facilitate the transition, if needed.
+
 Consider this idea:: Single Object in / Object Out
   * Objects are passed into functions,
   * Functions return objects.
@@ -42,8 +44,6 @@ My first thought was that each function would have a single input parameter, and
 
   * What if IDL definitions become objects?
   ** Each attribute maps to a parameter, which might be an 'in' and/or an 'out' parameter.
-
-Object Promotion::   It should be easy to "promote" an object to a descendant type without having to copy all of the attributes.  An optional method (with a standard name?) could be employed to facilitate the transition, if needed.
 
 Extension Blocks
 ~~~~~~~~~~~~~~~~
