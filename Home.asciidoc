@@ -96,10 +96,16 @@ ARGL::
   can be iterated as a simple list, or as a list of tuples where the tuples
   are in (key{, value}) format.
 
+Unit Tests::
+  The language needs a clear and solid unit test mechanism built in.
+
 Random Notes
 ~~~~~~~~~~~~
 Nested Functions::
   Definitely need to support nested functions (within functions or methods).
+
+Coroutines::
+  Sure... look at what Go does.
 
 `where` Clause::
   * List comprehensions should have a `where` clause.
