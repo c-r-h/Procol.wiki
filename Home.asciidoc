@@ -9,8 +9,10 @@ Overview
 Characters
 ~~~~~~~~~~
 
-Everything is UTF-8, with the ability to convert to other encodings.  A
+By default, the source code is assumed to be in UTF-8.  Strings can be to convert to other encodings.  A
 `char` (character) is, therefore, of variable byte length.
+
+See: http://www.network-theory.co.uk/docs/pylang/Encodingdeclarations.html
 
 Streams
 ~~~~~~~
