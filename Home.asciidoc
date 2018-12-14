@@ -139,7 +139,6 @@ fibo( y ) = (y < 1) ? 0 :
             fibo( y-1 ) + fibo( y-2 )
 ```
   Obviously, these examples are a poor way to implement a Fibonacci sequence since the recursion pattern is huge (a binary tree, no?).
-
   I need to study iterators, generators, and list comprehensions in Python.
 
 Warnings and Exceptions::
