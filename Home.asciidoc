@@ -132,13 +132,15 @@ fibo( y ) = 0 if( y < 1 ) else
 ```
 
   This can be done using something like the C syntax:
+
 ```
 fibo( y ) = (y < 1) ? 0 :
             (y < 3) ? 1 :
             fibo( y-1 ) + fibo( y-2 )
 ```
 
-  Obviously, these examples are a poor way to implement a Fibonacci sequence since the recursion pattern is huge (a binary tree, no?).
+  Obviously, these examples are a poor way to implement a Fibonacci 
+  sequence since the recursion pattern is huge (a binary tree, no?).
 
   I need to study iterators, generators, and list comprehensions in Python.
 
@@ -154,7 +156,8 @@ debug( level[, dbg_class] )
   # Local variables
   # All other in-scope variables can be read, but not modified.
   # Output is sent to a buffer for composition.
-  # Debug output can be sent to a stream (log file, stderr, etc.) or syslog or combo.
+  # Debug output can be sent to a stream (log file, stderr, etc.)
+  # or syslog or combo.
 end debug
 ```
   * `dbg_class` needs a better name (something other than `class`).
