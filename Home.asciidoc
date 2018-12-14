@@ -125,19 +125,18 @@ Coroutines::
     `(<bool_expr>)?<tval>:<fval>` syntax to return a value based on sets of
     conditions.  We should, for instance, be able to write up the formula
     for the Fibonacci sequence in a simplistic way:
-----
+```
 fibo( y ) = 0 if( y < 1 ) else
           : 1 if( y < 3 ) else
           : fibo( y-1 ) + fibo( y-2 )
-----
+```
 
   This can be done using something like the C syntax:
-
-----
+```
 fibo( y ) = (y < 1) ? 0 :
             (y < 3) ? 1 :
             fibo( y-1 ) + fibo( y-2 )
-----
+```
 
   Obviously, these examples are a poor way to implement a Fibonacci sequence since the recursion pattern is huge (a binary tree, no?).
 
@@ -150,14 +149,14 @@ Warnings and Exceptions::
 
 Debug blocks::
   The `level` is a one of a set of pre-defined levels, such as [info, warning, error, failure] or similar.  The class is also one of a set of names, but the names are defined in the code.  The default is None.
-----
+```
 debug( level[, dbg_class] )
   # Local variables
   # All other in-scope variables can be read, but not modified.
   # Output is sent to a buffer for composition.
   # Debug output can be sent to a stream (log file, stderr, etc.) or syslog or combo.
 end debug
-----
+```
   * `dbg_class` needs a better name (something other than `class`).
   * The dbg_class should be an object instance.
   * There should be a default instance created if debugging is enabled.
