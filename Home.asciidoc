@@ -109,7 +109,8 @@ Trillian::
   f(A) ==> 0 if A == 0
   f(A) ==> 1 if A > 0
 ----
-  ...can be neatly expressed without evaluating `A` more than once.
+
+...can be neatly expressed without evaluating `A` more than once.
 
 Random Notes
 ~~~~~~~~~~~~
