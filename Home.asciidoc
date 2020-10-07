@@ -9,17 +9,18 @@ Overview
 Characters
 ~~~~~~~~~~
 
-By default, the source code is assumed to be in UTF-8.  Strings can be to convert to other encodings.  A
-`char` (character) is, therefore, of variable byte length.
+By default, the source code is assumed to be in UTF-8.  Strings can be to
+convert to other encodings.  A `char` (character) is, therefore, of variable
+byte length.
 
 See: http://www.network-theory.co.uk/docs/pylang/Encodingdeclarations.html
 
 Streams
 ~~~~~~~
 
-IN  == `stdin`  +
-OUT == `stdout` +
-ERR == `stderr`
+In  == `stdin`  +
+Out == `stdout` +
+Err == `stderr`
 
 Procol streams are similar to http://linux.die.net/man/3/stdio[studio(3)]
 streams.
@@ -31,26 +32,36 @@ streams.
   ** Should be able to read the buffer without removing bytes (peek).
   ** Should be able to specify an output 'flush' character or set of
      characters.
+  * This is an object, so there are all sorts of attributes to set/query.
+  * These are objects of type File, perhaps?
 
 Methods and Functions
 ~~~~~~~~~~~~~~~~~~~~~
 
-Object Promotion::   It should be easy to "promote" an object to a descendant type without having to copy all of the attributes.  An optional method (with a standard name?) could be employed to facilitate the transition, if needed.
+Object Promotion::
+   It should be easy to "promote" an object to a descendant type without
+   having to copy all of the attributes.  An optional method (with a
+   standard name?) could be employed to facilitate the transition, if needed.
 
 Consider this idea:: Single Object in / Object Out
   * Objects are passed into functions,
   * Functions return objects.
-  * This is _instead of_ parameter lists, since a parameter list is just like a set of attributes (with no methods).
+  * This is _instead of_ parameter lists, since a parameter list is just
+    like a set of attributes (with no methods).
 
-My first thought was that each function would have a single input parameter, and would return a single output object.  That's probably ridiculously strict, but...
+My first thought was that each function would have a single input parameter,
+and would return a single output object.  That's probably ridiculously
+strict, but...
 
   * What if IDL definitions become objects?
-  ** Each attribute maps to a parameter, which might be an 'in' and/or an 'out' parameter.
+  ** Each attribute maps to a parameter, which might be an 'in' and/or an
+     'out' parameter.
 
 Extension Blocks
 ~~~~~~~~~~~~~~~~
 
-What if we could define our own code blocks.  For example, let's say we wanted to create a mechanism for doing something like this:
+What if we could define our own code blocks.  For example, let's say we
+wanted to create a mechanism for doing something like this:
 
 ----
 mutexlock( mutex )
@@ -60,12 +71,20 @@ else
 end
 ----
 
-In the definition of this block, we might include code that tries the lock three times (with a 250ms delay) before actually failing to the `else` clause.  The `end` would handle releasing the lock.  The syntax for this should be flexible enough to allow us to define while loops, repeat-until loops, elf(), debug(), etc.  We should be able to define all of our constructs using this construct.
+In the definition of this block, we might include code that tries the lock
+three times (with a 250ms delay) before actually failing to the `else`
+clause.  The `end` would handle releasing the lock.  The syntax for this
+should be flexible enough to allow us to define while loops, repeat-until
+loops, elf(), debug(), etc.  We should be able to define all of our
+constructs using this construct.
 
 Problems I'm trying to solve:
-
-  * Create an exit/cleanup sub-function within a function.  You know all those messy allocated memory chunks that need to be un-allocated if something goes wrong?
-  * Chunks of repetitive code before/after something variable happens.  Examples exist in the FUSE project, where the problem is "solved" using complicated and ugly macros.
+  * Create an exit/cleanup sub-function within a function.  You know all
+    those messy allocated memory chunks that need to be un-allocated if
+    something goes wrong?
+  * Chunks of repetitive code before/after something variable happens.
+    Examples exist in the FUSE project, where the problem is "solved" using
+    complicated and ugly macros.
 
 Parsing
 ~~~~~~~
@@ -78,25 +97,34 @@ link:Grammar[Grammar].
 Enum Class
 ~~~~~~~~~~
 
-  * As in C, the assigned names should be represent the defined value, and be immutable.
+  * As in C, the assigned names should be represent the defined value, and
+    be immutable.
   * An enum should be accessible as a read-only (immutable) list
     ** You should be able to iterate through it in either direction
     ** You should be able to select the Nth element.
     ** You should be able to get a count of elements.
     ** You should be able to generate a mutable list from the enum type.
-  * A descendant type could be created that stores the name as a string.  We could also add a description.
+    ** You shouild be able to test for membership in the list.
+  * A descendant type could be created that stores the name as a string.  We
+    could also add a description.
     ** `.name()` would return the name, as a string.
     ** `.desc()` would return the description string.
     ** `.find()` would return the value given the name string.
     ** This suggests a compiler directive to copy the name into a string.
 
+Lists and Tuples
+~~~~~~~~~~~~~~~~
+
+Yep, we want these data types.  Tuples are particularly useful for returning
+multipe things from functions without having to declare a structure type.
+
 Other
 ~~~~~
 
 ARGL::
-  Argument list, à la argv in C or sys.argv in Python.  It's an object that
-  can be iterated as a simple list, or as a list of tuples where the tuples
-  are in (key{, value}) format.
+  Argument list, à la `argv` in C or `sys.argv` in Python.  It's an object
+  that can be iterated as a simple list, or as a list of tuples where the
+  tuples are in (key{, value}) format.
 
 Unit Tests::
   The language needs a clear and solid unit test mechanism built in.
@@ -138,18 +166,25 @@ fibo( y ) = (y < 1) ? 0 :
             (y < 3) ? 1 :
             fibo( y-1 ) + fibo( y-2 )
 ```
-Obviously, these examples are a poor way to implement a Fibonacci 
+Obviously, these examples are a poor way to implement a Fibonacci
 sequence since the recursion pattern is huge (a binary tree, no?).
 
 I need to study iterators, generators, and list comprehensions in Python.
 
 Warnings and Exceptions::
-  Warnings are like Exceptions except that they are do not interrupt program flow and can be ignored if not caught.  They will queue up, within a given context, and are lost when the program exits that context (stack pop).  The queued warnings can be passed further up the stack, but this has to be done explicitly.
-  * Much to think about here, particularly how far up the stack warnings propagate by default.
+  Warnings are like Exceptions except that they are do not interrupt program
+  flow and can be ignored if not caught.  They will queue up, within a given
+  context, and are lost when the program exits that context (stack pop).
+  The queued warnings can be passed further up the stack, but this has to be
+  done explicitly.
+  * Much to think about here, particularly how far up the stack warnings
+    propagate by default.
   * Any Exception can be caught and demoted to a Warning.
 
 Debug blocks::
-  The `level` is a one of a set of pre-defined levels, such as [info, warning, error, failure] or similar.  The class is also one of a set of names, but the names are defined in the code.  The default is None.
+  The `level` is a one of a set of pre-defined levels, such as [info,
+  warning, error, failure] or similar.  The class is also one of a set of
+  names, but the names are defined in the code.  The default is None.
 ```
 debug( level[, dbg_class] )
   # Local variables
